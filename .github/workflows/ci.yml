@@ -12,26 +12,13 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: "3.12"
-      - name: Conferir as páginas
-        run: |
-          python - <<'FIM'
-          import os, re, subprocess, sys
-          ruins = []
-          paginas = [p for p in subprocess.run(["git", "ls-files", "-z", "*.html"], capture_output=True, text=True).stdout.split("\0") if p]
-          for p in paginas:
-              s = open(p, encoding="utf-8", errors="replace").read()
-              for alvo in re.findall(r'(?:src|href)="([^"#?]+)', s):
-                  if re.match(r"[a-z]+:|//|/|\{", alvo) or not alvo.strip():
-                      continue
-                  if not os.path.exists(os.path.join(os.path.dirname(p), alvo.replace("%20", " "))):
-                      ruins.append(f"{p}: {alvo}")
-          print(len(paginas), "páginas,", len(ruins), "endereços locais que não existem")
-          for r in ruins[:40]:
-              print("::warning::" + r)
-          FIM
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
   segredos:
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -1,0 +1,5 @@
+import { Capa } from '@/components/base'
+import { Imprimir } from '@/components/vivo'
+import { meta } from '@/lib/meta'
+export const metadata = meta('Cartaz para a geladeira', 'Uma folha com cinco regras e os telefones de ajuda, pronta para imprimir.', '/cartaz')
+export default function P() { return <><div className="nao-imprime"><Capa cor="ciano" t="Uma folha perto do telefone" sub="Imprima, escreva os números da família e deixe onde o telefone toca. Só o cartaz sai no papel." extra={<div><Imprimir /></div>} /></div><section className="painel gelo"><div className="cartaz"><h2>Ligou pedindo dinheiro? Pare.</h2><ol><li>Desligue sem explicar.</li><li>Não passe senha nem código.</li><li>Não entregue o cartão a ninguém.</li><li>Pergunte a palavra da família.</li><li>Ligue para alguém desta lista:</li></ol><p className="linha">Família:</p><p className="linha">Vizinho de confiança:</p><p className="linha">Meu banco:</p><div className="tels">{[['190', 'Polícia'], ['135', 'INSS'], ['100', 'Denúncia'], ['188', 'Conversar']].map(([n, t]) => <span key={n}><b>{n}</b>{t}</span>)}</div><p>idoso.ltdestacio.com.br</p></div></section></> }
