@@ -1,0 +1,44 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Conferir as páginas
+        run: |
+          python - <<'FIM'
+          import os, re, subprocess, sys
+          ruins = []
+          paginas = [p for p in subprocess.run(["git", "ls-files", "-z", "*.html"], capture_output=True, text=True).stdout.split("\0") if p]
+          for p in paginas:
+              s = open(p, encoding="utf-8", errors="replace").read()
+              for alvo in re.findall(r'(?:src|href)="([^"#?]+)', s):
+                  if re.match(r"[a-z]+:|//|/|\{", alvo) or not alvo.strip():
+                      continue
+                  if not os.path.exists(os.path.join(os.path.dirname(p), alvo.replace("%20", " "))):
+                      ruins.append(f"{p}: {alvo}")
+          print(len(paginas), "páginas,", len(ruins), "endereços locais que não existem")
+          for r in ruins[:40]:
+              print("::warning::" + r)
+          FIM
+  segredos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Procurar chaves no código
+        run: |
+          if git grep -nIE '(sk_live_|rk_live_|ghp_[A-Za-z0-9]{36}|github_pat_|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|nvapi-[A-Za-z0-9_-]{20}|-----BEGIN [A-Z ]*PRIVATE KEY)' -- . ':(exclude).github' ; then
+            echo "::error::há uma chave no código"; exit 1
+          fi
