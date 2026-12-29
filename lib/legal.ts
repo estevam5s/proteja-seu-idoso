@@ -1,10 +1,11 @@
 export type Doc = { slug: string; titulo: string; resumo: string; secoes: [string, string[]][] }
 const LTD = 'Laboratório de Transformação Digital da Estácio Florianópolis (LTD)'
 export const LEGAL: Doc[] = [
-  { slug: 'privacidade', titulo: 'Privacidade', resumo: 'O site não pede cadastro e não recolhe dados pessoais em formulário.', secoes: [
+  { slug: 'privacidade', titulo: 'Privacidade', resumo: 'O site não pede cadastro. Só o chat recebe o que você escrever nele.', secoes: [
     ['Quem responde', [`O site é mantido pelo ${LTD}. Dúvidas sobre privacidade podem ser enviadas pelo formulário em ltdestacio.com.br/contato.`]],
     ['O que não fazemos', ['Não há cadastro, formulário, anúncio nem programa que siga você em outros sites.', 'As respostas do teste ficam na tela e somem quando você sai.']],
     ['O que existe', ['A hospedagem registra dados técnicos de cada acesso, como endereço IP, horário, página e tipo de navegador. Servem para manter o site no ar e barrar abuso, com base no legítimo interesse (Lei 13.709/2018, art. 7º, IX).', 'O tamanho da letra que você escolhe fica guardado só no seu aparelho.', 'A leitura em voz alta usa o recurso do seu próprio navegador. Em alguns aparelhos a voz é gerada pela empresa que fez o navegador, que recebe o texto da página, e não dados seus.']],
+    ['Chat', ['Conversa do chat: o que você escrever, os arquivos que mandar e o e-mail, se você deixar. Serve para responder e retomar o assunto, e fica no servidor de atendimento do responsável (Chatwoot, na Contabo). Não mande senha nem documento.', 'Nunca escreva senha, código recebido por mensagem ou número do cartão. A equipe não pede isso.']],
     ['Fotos da equipe', ['A página Sobre mostra nome e foto de quem fez o projeto. Quem aparece nela pode pedir a retirada a qualquer momento.']],
   ] },
   { slug: 'termos', titulo: 'Termos de uso', resumo: 'O uso é livre e gratuito. As regras são poucas.', secoes: [
@@ -13,7 +14,7 @@ export const LEGAL: Doc[] = [
     ['Links', ['Os links levam a páginas de governo e de imprensa, que têm regras próprias.']],
   ] },
   { slug: 'cookies', titulo: 'Cookies', resumo: 'Este site não usa cookies.', secoes: [
-    ['O que fica no aparelho', ['Só uma anotação chamada "letra", com o número 1, 2 ou 3, criada quando você muda o tamanho da letra. Ela não sai do seu aparelho.']],
+    ['O que fica no aparelho', ['Só uma anotação chamada "letra", com o número 1, 2 ou 3, criada quando você muda o tamanho da letra. Ela não sai do seu aparelho.', 'Chat: se você mandar mensagem, o navegador guarda o código da conversa, para você continuar de onde parou. Sem mensagem, nada é guardado pelo chat.']],
     ['Como apagar', ['Limpe os dados de navegação do site nas configurações do navegador. A letra volta ao tamanho normal.']],
   ] },
   { slug: 'direitos-do-titular', titulo: 'Seus direitos (LGPD)', resumo: 'O que a Lei Geral de Proteção de Dados garante a você.', secoes: [
